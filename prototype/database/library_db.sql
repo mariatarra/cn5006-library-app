@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Εξυπηρετητής: 127.0.0.1
--- Χρόνος δημιουργίας: 20 Νοε 2026 στις 20:33:27
+-- Χρόνος δημιουργίας: 05 Δεκ 2026 στις 19:35:40
 -- Έκδοση διακομιστή: 10.4.32-MariaDB
 -- Έκδοση PHP: 8.0.30
 
@@ -46,6 +46,9 @@ CREATE TABLE `loans` (
   `loan_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
   `book_id` int(11) NOT NULL,
+  `loan_date` date NOT NULL,
+  `due_date` date NOT NULL,
+  `returned_date` date DEFAULT NULL,
   `status` enum('active','returned') NOT NULL DEFAULT 'active'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
