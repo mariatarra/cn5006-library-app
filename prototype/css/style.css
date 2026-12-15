@@ -291,3 +291,83 @@ body:not(:has(> main.container)) {
         grid-column: 1 / -1;
     }
 }
+
+/* ---------- Main menu: bottom navigation on phones, top bar on larger screens ---------- */
+.app-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1030;
+    display: flex;
+    justify-content: space-around;
+    padding: 0;
+    background-color: var(--dark-taupe);
+    border: 0;
+    border-top: 1px solid var(--missing-link);
+}
+
+.app-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 56px;
+    padding: 6px 2px;
+    font-size: 0.68rem;
+    letter-spacing: 0;
+    text-decoration: none;
+    color: var(--tempered-allspice);
+}
+
+.app-nav a i {
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.app-nav a:hover,
+.app-nav a.active {
+    color: var(--fossil-tan);
+    text-decoration: none;
+}
+
+.app-nav a.active {
+    box-shadow: inset 0 3px 0 var(--fossil-tan);
+}
+
+/* Space at the bottom so the fixed bar does not cover the end of the page */
+body:has(.app-nav) {
+    padding-bottom: 72px;
+}
+
+@media (min-width: 768px) {
+    .app-nav {
+        position: static;
+        justify-content: flex-start;
+        gap: 4px;
+        margin-bottom: 1rem;
+        background-color: transparent;
+        border-top: 0;
+        border-bottom: 1px solid var(--missing-link);
+    }
+
+    .app-nav a {
+        flex: 0 0 auto;
+        flex-direction: row;
+        gap: 8px;
+        min-height: 48px;
+        padding: 8px 14px;
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+    }
+
+    .app-nav a.active {
+        box-shadow: inset 0 -3px 0 var(--fossil-tan);
+    }
+
+    body:has(.app-nav) {
+        padding-bottom: 1rem;
+    }
+}
