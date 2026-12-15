@@ -333,3 +333,30 @@ body:has(.app-nav) {
         padding-bottom: 1rem;
     }
 }
+
+/* ---------- Catalogue cards ---------- */
+.card h2 {
+    font-style: normal;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    border: 1px solid var(--missing-link);
+    border-radius: 2px;
+}
+
+.status-available {
+    color: var(--shikon);
+    background-color: var(--fossil-tan);
+    border-color: var(--fossil-tan);
+}
+
+.status-unavailable {
+    color: var(--tempered-allspice);
+    background-color: transparent;
+}
