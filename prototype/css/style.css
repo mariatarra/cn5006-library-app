@@ -360,3 +360,22 @@ body:has(.app-nav) {
     color: var(--tempered-allspice);
     background-color: transparent;
 }
+
+/* ---------- Messages shown after an action ---------- */
+.app-message {
+    padding: 12px 16px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--missing-link);
+    border-radius: 2px;
+    background-color: var(--dark-taupe);
+}
+
+.app-message-success {
+    color: var(--fossil-tan);
+    border-color: var(--fossil-tan);
+}
+
+.app-message-error {
+    color: #f0b8a8;
+    border-color: #f0b8a8;
+}
