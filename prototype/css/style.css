@@ -87,26 +87,6 @@ section {
     margin-bottom: 1.5rem;
 }
 
-/* Simple menu line (it is replaced by the bottom navigation in the next step) */
-nav {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid var(--missing-link);
-    color: var(--tempered-allspice);
-}
-
-nav a {
-    display: inline-block;
-    min-height: 44px;
-    padding: 10px 8px;
-    text-decoration: none;
-    letter-spacing: 0.06em;
-}
-
-nav a:hover {
-    color: var(--fossil-tan);
-    text-decoration: underline;
-}
-
 /* ---------- Forms: easy to touch (at least 44 px tall) ---------- */
 label {
     font-size: 0.9rem;
@@ -259,13 +239,6 @@ button[type="submit"]:not(.btn):hover {
     filter: sepia(60%) brightness(0.85) contrast(1.05);
 }
 
-/* ---------- Temporary rules for pages that do not use header.php yet ---------- */
-body:not(:has(> main.container)) {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 16px 32px 16px;
-}
-
 /* ---------- Tablet and larger (768 px and up) ---------- */
 @media (min-width: 768px) {
     body {
@@ -278,17 +251,6 @@ body:not(:has(> main.container)) {
 
     #map {
         height: 400px;
-    }
-
-    /* Temporary: two columns on the old home page */
-    main:not(.container) {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 40px;
-    }
-
-    main:not(.container) section:last-child {
-        grid-column: 1 / -1;
     }
 }
 

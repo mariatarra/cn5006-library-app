@@ -73,46 +73,50 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
        }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Register - Library</title>
-        <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <h1>Register</h1>
+<?php
+$pageTitle = "Register";
+require "includes/header.php";
+?>
+<h1>Register</h1>
 
-    <div id="errorMessages"><?php echo implode("<br>", $errors); ?></div>
-<p><?php echo $message; ?></p>
+<div id="errorMessages"><?php echo implode("<br>", $errors); ?></div>
+<p><?php echo htmlspecialchars($message); ?></p>
 
-    <form id="registerForm" method="post" action="register.php" novalidate>
+<form id="registerForm" method="post" action="register.php" novalidate>
+    <div class="mb-3">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" name="username">
+    </div>
 
-        <label for="username">Username</label><br>
-        <input type="text" id="username" name="username"><br><br>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email">
+    </div>
 
-        <label for="email">Email</label><br>
-        <input type="email" id="email" name="email"><br><br>
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" name="password">
+    </div>
 
-        <label for="password">Password</label><br>
-        <input type="password" id="password" name="password"><br><br>
-
-        <label for="role">Role</label><br>
-        <select id="role" name="role">
+    <div class="mb-3">
+        <label for="role" class="form-label">Role</label>
+        <select class="form-select" id="role" name="role">
             <option value="">-- Select role --</option>
             <option value="1">Member</option>
             <option value="2">Librarian</option>
-        </select><br><br>
+        </select>
+    </div>
 
-        <label for="code">Registration code</label><br>
-        <input type="text" id="code" name="code"><br><br>
+    <div class="mb-3">
+        <label for="code" class="form-label">Registration code</label>
+        <input type="text" class="form-control" id="code" name="code">
+    </div>
 
-        <button type="submit">Register</button>
-    </form>
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>
 
-    <p>Already have an account? <a href="login.php">Login</a></p>
-    <script src="js/register.js"></script>
-
-</body>
-</html>
+<p class="mt-3">Already have an account? <a href="login.php">Login</a></p>
+<?php
+$extraScripts = '<script src="js/register.js"></script>';
+require "includes/footer.php";
+?>

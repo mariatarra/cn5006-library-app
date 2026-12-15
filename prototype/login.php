@@ -55,18 +55,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Login - Library</title>
-        <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-    <h1>Login</h1>
+<?php
+$pageTitle = "Login";
+require "includes/header.php";
+?>
+<h1>Login</h1>
 
-    <div id="errorMessages">
+<div id="errorMessages">
     <?php if (!empty($errors)): ?>
         <ul>
             <?php foreach ($errors as $error): ?>
@@ -76,19 +71,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <?php endif; ?>
 </div>
 
-    <form id="loginForm" method="post" action="login.php" novalidate>
+<form id="loginForm" method="post" action="login.php" novalidate>
+    <div class="mb-3">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" id="email" name="email">
+    </div>
 
-        <label for="email">Email</label><br>
-        <input type="email" id="email" name="email"><br><br>
+    <div class="mb-3">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" name="password">
+    </div>
 
-        <label for="password">Password</label><br>
-        <input type="password" id="password" name="password"><br><br>
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
 
-        <button type="submit">Login</button>
-    </form>
-
-    <p>Don't have an account? <a href="register.php">Register</a></p>
-
-    <script src="js/login.js"></script>
-</body>
-</html>
+<p class="mt-3">Don't have an account? <a href="register.php">Register</a></p>
+<?php
+$extraScripts = '<script src="js/login.js"></script>';
+require "includes/footer.php";
+?>
