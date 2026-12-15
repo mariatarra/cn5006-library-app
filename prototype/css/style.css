@@ -1,4 +1,10 @@
-/* Colour palette used on every page */
+/* ==========================================================
+   Library application styles (mobile-first)
+   The base rules are for phones. Media queries with min-width
+   add the changes for tablets and desktops.
+   ========================================================== */
+
+/* Colour palette */
 :root {
     --shikon: #282227;
     --dark-taupe: #493C3C;
@@ -7,52 +13,58 @@
     --fossil-tan: #D0B08F;
 }
 
-/* Basic setup: padding and borders are included in the width */
-* {
-    box-sizing: border-box;
+/* The palette is given to Bootstrap through its own variables */
+[data-bs-theme="dark"] {
+    --bs-body-bg: #282227;
+    --bs-body-bg-rgb: 40, 34, 39;
+    --bs-body-color: #D0B08F;
+    --bs-body-color-rgb: 208, 176, 143;
+    --bs-body-font-family: Georgia, "Times New Roman", serif;
+    --bs-emphasis-color: #D0B08F;
+    --bs-emphasis-color-rgb: 208, 176, 143;
+    --bs-heading-color: #D0B08F;
+    --bs-secondary-color: #9B7E6D;
+    --bs-secondary-color-rgb: 155, 126, 109;
+    --bs-secondary-bg: #493C3C;
+    --bs-secondary-bg-rgb: 73, 60, 60;
+    --bs-tertiary-bg: #493C3C;
+    --bs-tertiary-bg-rgb: 73, 60, 60;
+    --bs-border-color: #6D5B57;
+    --bs-link-color: #D0B08F;
+    --bs-link-color-rgb: 208, 176, 143;
+    --bs-link-hover-color: #9B7E6D;
+    --bs-link-hover-color-rgb: 155, 126, 109;
 }
 
+/* ---------- Base (phone) ---------- */
 body {
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 18px;
-    line-height: 1.8;
-    color: var(--fossil-tan);
-    background-color: var(--shikon);
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 20px 48px 20px;
-}
-
-/* Headings */
-h1,
-h2 {
-    font-weight: normal;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    overflow-wrap: break-word;
 }
 
 h1 {
-    font-size: 2rem;
+    font-size: 1.5rem;
+    font-weight: 400;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    margin: 32px 0 16px 0;
+    margin: 1rem 0;
 }
 
 h2 {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
+    font-weight: 400;
     font-style: italic;
-    margin-top: 8px;
-    padding-bottom: 8px;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--missing-link);
 }
 
-/* Paragraphs stay narrow so they are comfortable to read */
 p {
     max-width: 65ch;
 }
 
-/* Links */
 a {
     color: var(--fossil-tan);
-    text-decoration: underline;
     text-underline-offset: 3px;
 }
 
@@ -60,16 +72,32 @@ a:hover {
     color: var(--tempered-allspice);
 }
 
-/* Navigation: a simple line, used on the home page and the dashboard pages */
+img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid var(--missing-link);
+    filter: sepia(25%);
+}
+
+table {
+    max-width: 100%;
+}
+
+section {
+    margin-bottom: 1.5rem;
+}
+
+/* Simple menu line (it is replaced by the bottom navigation in the next step) */
 nav {
-    padding: 12px 0;
+    padding: 0.5rem 0;
     border-bottom: 1px solid var(--missing-link);
     color: var(--tempered-allspice);
 }
 
 nav a {
     display: inline-block;
-    padding: 4px 6px;
+    min-height: 44px;
+    padding: 10px 8px;
     text-decoration: none;
     letter-spacing: 0.06em;
 }
@@ -79,20 +107,24 @@ nav a:hover {
     text-decoration: underline;
 }
 
-/* Forms */
-form {
-    max-width: 420px;
-}
-
+/* ---------- Forms: easy to touch (at least 44 px tall) ---------- */
 label {
     font-size: 0.9rem;
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
-input,
-select {
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select,
+textarea,
+.form-control,
+.form-select {
     width: 100%;
+    min-height: 44px;
     padding: 10px 12px;
     font-family: inherit;
     font-size: 16px;
@@ -103,9 +135,15 @@ select {
 }
 
 input:focus,
-select:focus {
+select:focus,
+textarea:focus,
+.form-control:focus,
+.form-select:focus {
     outline: none;
+    color: var(--fossil-tan);
+    background-color: var(--dark-taupe);
     border-color: var(--fossil-tan);
+    box-shadow: 0 0 0 0.2rem rgba(208, 176, 143, 0.25);
 }
 
 option {
@@ -113,7 +151,14 @@ option {
     background-color: var(--dark-taupe);
 }
 
-button {
+#loginForm,
+#registerForm {
+    max-width: 420px;
+}
+
+/* Plain submit buttons (pages that do not use Bootstrap button classes) */
+button[type="submit"]:not(.btn) {
+    min-height: 44px;
     padding: 10px 28px;
     font-family: inherit;
     font-size: 16px;
@@ -126,11 +171,73 @@ button {
     cursor: pointer;
 }
 
-button:hover {
+button[type="submit"]:not(.btn):hover {
     background-color: var(--tempered-allspice);
 }
 
-/* Error messages: a soft red, so they stay readable on the dark background */
+/* ---------- Bootstrap parts in our palette ---------- */
+.btn {
+    min-height: 44px;
+    letter-spacing: 0.06em;
+    border-radius: 2px;
+}
+
+.btn-primary {
+    --bs-btn-color: #282227;
+    --bs-btn-bg: #D0B08F;
+    --bs-btn-border-color: #D0B08F;
+    --bs-btn-hover-color: #282227;
+    --bs-btn-hover-bg: #9B7E6D;
+    --bs-btn-hover-border-color: #9B7E6D;
+    --bs-btn-active-color: #282227;
+    --bs-btn-active-bg: #9B7E6D;
+    --bs-btn-active-border-color: #9B7E6D;
+    --bs-btn-disabled-color: #282227;
+    --bs-btn-disabled-bg: #6D5B57;
+    --bs-btn-disabled-border-color: #6D5B57;
+}
+
+.btn-outline-primary {
+    --bs-btn-color: #D0B08F;
+    --bs-btn-border-color: #D0B08F;
+    --bs-btn-hover-color: #282227;
+    --bs-btn-hover-bg: #D0B08F;
+    --bs-btn-hover-border-color: #D0B08F;
+    --bs-btn-active-color: #282227;
+    --bs-btn-active-bg: #D0B08F;
+    --bs-btn-active-border-color: #D0B08F;
+    --bs-btn-disabled-color: #6D5B57;
+    --bs-btn-disabled-border-color: #6D5B57;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #f0b8a8;
+    --bs-btn-border-color: #f0b8a8;
+    --bs-btn-hover-color: #282227;
+    --bs-btn-hover-bg: #f0b8a8;
+    --bs-btn-hover-border-color: #f0b8a8;
+    --bs-btn-active-color: #282227;
+    --bs-btn-active-bg: #f0b8a8;
+    --bs-btn-active-border-color: #f0b8a8;
+    --bs-btn-disabled-color: #6D5B57;
+    --bs-btn-disabled-border-color: #6D5B57;
+}
+
+.card {
+    --bs-card-bg: #493C3C;
+    --bs-card-border-color: #6D5B57;
+    --bs-card-color: #D0B08F;
+    --bs-card-cap-bg: transparent;
+    border-radius: 2px;
+}
+
+.table {
+    --bs-table-color: #D0B08F;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #6D5B57;
+}
+
+/* Error messages: a soft red that is easy to read on the dark background */
 #errorMessages {
     color: #f0b8a8;
     margin-bottom: 12px;
@@ -141,55 +248,46 @@ button:hover {
     padding-left: 20px;
 }
 
-/* Images never get wider than their container, and get a light sepia tint */
-img {
-    max-width: 100%;
-    height: auto;
-    border: 1px solid var(--missing-link);
-    filter: sepia(25%);
-}
-
-/* Sections on the home page */
-section {
-    margin-bottom: 24px;
-}
-
-/* Map: Leaflet needs the container to have a height */
+/* ---------- Map ---------- */
 #map {
-    height: 400px;
+    height: 300px;
     width: 100%;
     border: 1px solid var(--missing-link);
 }
 
-/* Warm tint on the map pictures to match the palette */
 .leaflet-tile-pane {
     filter: sepia(60%) brightness(0.85) contrast(1.05);
 }
 
-/* Small screens (phones) */
-@media (max-width: 600px) {
+/* ---------- Temporary rules for pages that do not use header.php yet ---------- */
+body:not(:has(> main.container)) {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 16px 32px 16px;
+}
+
+/* ---------- Tablet and larger (768 px and up) ---------- */
+@media (min-width: 768px) {
     body {
-        font-size: 17px;
+        font-size: 1.125rem;
     }
 
     h1 {
-        font-size: 1.5rem;
+        font-size: 2rem;
     }
 
     #map {
-        height: 300px;
+        height: 400px;
     }
-}
 
-/* Wide screens: the home page sections go side by side, the map spans the full width */
-@media (min-width: 800px) {
-    main {
+    /* Temporary: two columns on the old home page */
+    main:not(.container) {
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 40px;
     }
 
-    main section:last-child {
+    main:not(.container) section:last-child {
         grid-column: 1 / -1;
     }
 }
