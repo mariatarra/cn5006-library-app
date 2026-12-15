@@ -61,4 +61,82 @@ class Reservation
             return "Reservation failed. Please try again.";
         }
     }
+
+    /**
+     * Returns the active reservations of one member, newest first.
+     *
+     * @param int $userId The member's user_id
+     * @return array List of reservations (reservation_id, reservation_date, title, author)
+     */
+    public function getActiveByUser($userId)
+    {
+        $list = [];
+
+        $stmt = mysqli_prepare($this->conn, "SELECT r.reservation_id, r.reservation_date, b.title, b.author FROM reservations r JOIN books b ON b.book_id = r.book_id WHERE r.user_id = ? AND r.status = 'active' ORDER BY r.reservation_date DESC");
+        mysqli_stmt_bind_param($stmt, "i", $userId);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_bind_result($stmt, $reservationId, $date, $title, $author);
+
+        while (mysqli_stmt_fetch($stmt)) {
+            $list[] = [
+                "reservation_id" => $reservationId,
+                "reservation_date" => $date,
+                "title" => $title,
+                "author" => $author
+            ];
+        }
+
+        mysqli_stmt_close($stmt);
+
+        return $list;
+    }
+
+    /**
+     * Cancels a reservation that belongs to the given member.
+     * The reservation becomes cancelled and the book becomes available again,
+     * in one transaction. A member can cancel only their own active reservation.
+     *
+     * @param int $userId        The member's user_id
+     * @param int $reservationId The reservation to cancel
+     * @return string Empty if it was cancelled, otherwise an error message
+     */
+    public function cancel($userId, $reservationId)
+    {
+        mysqli_begin_transaction($this->conn);
+
+        try {
+            $stmt = mysqli_prepare($this->conn, "SELECT book_id FROM reservations WHERE reservation_id = ? AND user_id = ? AND status = 'active' FOR UPDATE");
+            mysqli_stmt_bind_param($stmt, "ii", $reservationId, $userId);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_bind_result($stmt, $bookId);
+            $found = mysqli_stmt_fetch($stmt);
+            mysqli_stmt_close($stmt);
+
+            if (!$found) {
+                mysqli_rollback($this->conn);
+                return "This reservation cannot be cancelled.";
+            }
+
+            $stmt = mysqli_prepare($this->conn, "UPDATE reservations SET status = 'cancelled' WHERE reservation_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $reservationId);
+            $first = mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+
+            $stmt = mysqli_prepare($this->conn, "UPDATE books SET status = 'available' WHERE book_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $bookId);
+            $second = mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+
+            if (!$first || !$second) {
+                mysqli_rollback($this->conn);
+                return "Cancelling failed. Please try again.";
+            }
+
+            mysqli_commit($this->conn);
+            return "";
+        } catch (Throwable $e) {
+            mysqli_rollback($this->conn);
+            return "Cancelling failed. Please try again.";
+        }
+    }
 }
