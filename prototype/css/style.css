@@ -385,3 +385,23 @@ body:has(.app-nav) {
     border-color: #f0b8a8;
     background-color: transparent;
 }
+
+/* ---------- Librarian forms ---------- */
+.btn-outline-secondary,
+.btn-outline-danger {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+}
+
+.btn-outline-danger {
+    --bs-btn-color: #f0b8a8;
+    --bs-btn-border-color: #f0b8a8;
+    --bs-btn-hover-bg: #f0b8a8;
+    --bs-btn-hover-border-color: #f0b8a8;
+    --bs-btn-hover-color: var(--shikon);
+}
+
+#bookFormError[hidden] {
+    display: none;
+}
