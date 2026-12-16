@@ -1,6 +1,6 @@
 <?php
 /**
- * Handles the loans table: reading the loans of a member and registering a loan.
+ * Handles the loans table: reading loans, registering a loan and registering a return.
  */
 class Loan
 {
@@ -133,6 +133,74 @@ class Loan
         } catch (Throwable $e) {
             mysqli_rollback($this->conn);
             return "The loan could not be registered. Please try again.";
+        }
+    }
+
+    /**
+     * Returns all loans that are still active, for all members, the earliest return date first.
+     * Used by the librarian.
+     *
+     * @return array List of loans (loan_id, username, title, author, loan_date, due_date)
+     */
+    public function getAllActive()
+    {
+        $list = [];
+        $result = mysqli_query($this->conn, "SELECT l.loan_id, u.username, b.title, b.author, l.loan_date, l.due_date FROM loans l JOIN users u ON u.user_id = l.user_id JOIN books b ON b.book_id = l.book_id WHERE l.status = 'active' ORDER BY l.due_date ASC");
+
+        while ($row = mysqli_fetch_assoc($result)) {
+            $list[] = $row;
+        }
+
+        mysqli_free_result($result);
+
+        return $list;
+    }
+
+    /**
+     * Registers the return of a book.
+     * Two changes happen in one transaction: the loan becomes returned
+     * with today's date, and the book becomes available again.
+     *
+     * @param int $loanId The loan to close
+     * @return string Empty if the return was registered, otherwise an error message
+     */
+    public function registerReturn($loanId)
+    {
+        mysqli_begin_transaction($this->conn);
+
+        try {
+            $stmt = mysqli_prepare($this->conn, "SELECT book_id FROM loans WHERE loan_id = ? AND status = 'active' FOR UPDATE");
+            mysqli_stmt_bind_param($stmt, "i", $loanId);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_bind_result($stmt, $bookId);
+            $found = mysqli_stmt_fetch($stmt);
+            mysqli_stmt_close($stmt);
+
+            if (!$found) {
+                mysqli_rollback($this->conn);
+                return "This loan is already closed.";
+            }
+
+            $stmt = mysqli_prepare($this->conn, "UPDATE loans SET status = 'returned', returned_date = CURDATE() WHERE loan_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $loanId);
+            $first = mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+
+            $stmt = mysqli_prepare($this->conn, "UPDATE books SET status = 'available' WHERE book_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $bookId);
+            $second = mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+
+            if (!$first || !$second) {
+                mysqli_rollback($this->conn);
+                return "The return could not be registered. Please try again.";
+            }
+
+            mysqli_commit($this->conn);
+            return "";
+        } catch (Throwable $e) {
+            mysqli_rollback($this->conn);
+            return "The return could not be registered. Please try again.";
         }
     }
 }

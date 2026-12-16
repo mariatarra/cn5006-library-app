@@ -38,6 +38,7 @@ $flash = $_SESSION["flash"] ?? null;
 unset($_SESSION["flash"]);
 
 $pageTitle = "Catalogue";
+$extraScripts = '<script src="js/catalogue_refresh.js"></script>';
 require "includes/header.php";
 renderMenu();
 ?>
@@ -49,10 +50,12 @@ renderMenu();
     </div>
 <?php endif; ?>
 
-<?php if (empty($books)): ?>
-    <p>There are no books in the catalogue yet.</p>
-<?php else: ?>
-    <div class="row g-3">
+<p class="small">This list updates by itself every 10 seconds.</p>
+
+<div class="row g-3" id="bookList">
+    <?php if (empty($books)): ?>
+        <p>There are no books in the catalogue yet.</p>
+    <?php else: ?>
         <?php foreach ($books as $book): ?>
             <div class="col-12 col-md-6 col-lg-4">
                 <div class="card h-100">
@@ -74,6 +77,6 @@ renderMenu();
                 </div>
             </div>
         <?php endforeach; ?>
-    </div>
-<?php endif; ?>
+    <?php endif; ?>
+</div>
 <?php require "includes/footer.php"; ?>
