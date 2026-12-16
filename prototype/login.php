@@ -46,6 +46,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if ($user === null) {
             $errors[] = "Invalid email or password.";
         } else {
+            // A new session id after login, so an old id can not be reused
+            session_regenerate_id(true);
             $_SESSION["user_id"] = $user["user_id"];
             $_SESSION["username"] = $user["username"];
             $_SESSION["role_id"] = $user["role_id"];
