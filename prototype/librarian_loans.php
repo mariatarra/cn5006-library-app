@@ -3,6 +3,7 @@ require "includes/auth.php";
 require "includes/menu.php";
 require "includes/db.php";
 require "includes/Loan.php";
+require "includes/helpers.php";
 requireRole(ROLE_LIBRARIAN);
 
 $conn = getConnection();
@@ -36,17 +37,6 @@ $flash = $_SESSION["flash"] ?? null;
 unset($_SESSION["flash"]);
 
 $today = strtotime("today");
-
-/**
- * Shows a database date (2026-12-16) as day/month/year (16/12/2026).
- *
- * @param string $date The date from the database
- * @return string The date for the page
- */
-function showDate($date)
-{
-    return date("d/m/Y", strtotime($date));
-}
 
 $pageTitle = "All Loans";
 require "includes/header.php";

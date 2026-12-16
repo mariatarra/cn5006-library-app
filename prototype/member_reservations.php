@@ -3,6 +3,7 @@ require "includes/auth.php";
 require "includes/menu.php";
 require "includes/db.php";
 require "includes/Reservation.php";
+require "includes/helpers.php";
 requireRole(ROLE_MEMBER);
 
 $conn = getConnection();
@@ -52,7 +53,7 @@ renderMenu();
                     <div class="card-body d-flex flex-column">
                         <h2 class="h5 card-title"><?php echo htmlspecialchars($item['title']); ?></h2>
                         <p class="card-text mb-1"><?php echo htmlspecialchars($item['author']); ?></p>
-                        <p class="card-text mb-3">Reserved on <?php echo htmlspecialchars(date("d/m/Y", strtotime($item['reservation_date']))); ?></p>
+                        <p class="card-text mb-3">Reserved on <?php echo showDate($item['reservation_date']); ?></p>
                         <form method="post" action="member_reservations.php" class="mt-auto">
                             <input type="hidden" name="cancel_reservation_id" value="<?php echo (int)$item['reservation_id']; ?>">
                             <button type="submit" class="btn btn-outline-danger btn-sm">Cancel reservation</button>

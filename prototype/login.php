@@ -27,8 +27,6 @@ function validateLogin($email, $password)
     return $errors;
 }
 
-
-
 $errors = [];
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -39,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (empty($errors)) {
         $conn = getConnection();
-                $userModel = new User($conn);
+        $userModel = new User($conn);
         $user = $userModel->checkCredentials($email, $password);
         mysqli_close($conn);
 

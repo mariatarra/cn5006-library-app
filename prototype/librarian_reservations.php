@@ -4,6 +4,7 @@ require "includes/menu.php";
 require "includes/db.php";
 require "includes/Reservation.php";
 require "includes/Loan.php";
+require "includes/helpers.php";
 requireRole(ROLE_LIBRARIAN);
 
 $conn = getConnection();
@@ -36,17 +37,6 @@ mysqli_close($conn);
 // A message saved before the redirect, shown once
 $flash = $_SESSION["flash"] ?? null;
 unset($_SESSION["flash"]);
-
-/**
- * Shows a database date (2026-12-16) as day/month/year (16/12/2026).
- *
- * @param string $date The date from the database
- * @return string The date for the page
- */
-function showDate($date)
-{
-    return date("d/m/Y", strtotime($date));
-}
 
 $pageTitle = "All Reservations";
 require "includes/header.php";

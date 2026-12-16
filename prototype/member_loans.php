@@ -3,6 +3,7 @@ require "includes/auth.php";
 require "includes/menu.php";
 require "includes/db.php";
 require "includes/Loan.php";
+require "includes/helpers.php";
 requireRole(ROLE_MEMBER);
 
 $conn = getConnection();
@@ -12,17 +13,6 @@ $history = $loanModel->getHistoryByUser($_SESSION["user_id"]);
 mysqli_close($conn);
 
 $today = strtotime("today");
-
-/**
- * Formats a database date as day/month/year.
- *
- * @param string $date A date such as 2026-12-15
- * @return string The date as 15/12/2026
- */
-function showDate($date)
-{
-    return date("d/m/Y", strtotime($date));
-}
 
 $pageTitle = "My Loans";
 require "includes/header.php";

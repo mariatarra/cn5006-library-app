@@ -1,6 +1,7 @@
 <?php
 require "includes/db.php";
 require "includes/User.php";
+
 /**
  * Checks the registration data on the server.
  *
@@ -57,20 +58,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $errors = validateRegistration($username, $email, $password, $role, $code);
 
-                  if (empty($errors)) {
-           $conn = getConnection();
-           $user = new User($conn);
+    if (empty($errors)) {
+        $conn = getConnection();
+        $user = new User($conn);
 
-           if ($user->exists($username, $email)) {
-               $errors[] = "Username or email is already registered.";
-           } elseif (!$user->create($username, $email, $password, (int)$role)) {
-               $errors[] = "Registration failed. Please try again.";
-           } else {
-               $message = "Registration successful. You can now log in.";
-           }
+        if ($user->exists($username, $email)) {
+            $errors[] = "Username or email is already registered.";
+        } elseif (!$user->create($username, $email, $password, (int)$role)) {
+            $errors[] = "Registration failed. Please try again.";
+        } else {
+            $message = "Registration successful. You can now log in.";
+        }
 
-           mysqli_close($conn);
-       }
+        mysqli_close($conn);
+    }
 }
 ?>
 <?php
@@ -79,7 +80,7 @@ require "includes/header.php";
 ?>
 <h1>Register</h1>
 
-<div id="errorMessages"><?php echo implode("<br>", $errors); ?></div>
+<div id="errorMessages"><?php echo implode("<br>", array_map("htmlspecialchars", $errors)); ?></div>
 <p><?php echo htmlspecialchars($message); ?></p>
 
 <form id="registerForm" method="post" action="register.php" novalidate>
