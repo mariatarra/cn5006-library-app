@@ -1,6 +1,6 @@
 <?php
 /**
- * Handles the reservations table: making a reservation.
+ * Handles the reservations table: reserving, listing and cancelling.
  */
 class Reservation
 {
@@ -138,5 +138,25 @@ class Reservation
             mysqli_rollback($this->conn);
             return "Cancelling failed. Please try again.";
         }
+    }
+
+    /**
+     * Returns all active reservations of all members, the oldest first.
+     * Used by the librarian.
+     *
+     * @return array List of reservations (reservation_id, reservation_date, username, title, author)
+     */
+    public function getAllActive()
+    {
+        $list = [];
+        $result = mysqli_query($this->conn, "SELECT r.reservation_id, r.reservation_date, u.username, b.title, b.author FROM reservations r JOIN users u ON u.user_id = r.user_id JOIN books b ON b.book_id = r.book_id WHERE r.status = 'active' ORDER BY r.reservation_date ASC");
+
+        while ($row = mysqli_fetch_assoc($result)) {
+            $list[] = $row;
+        }
+
+        mysqli_free_result($result);
+
+        return $list;
     }
 }

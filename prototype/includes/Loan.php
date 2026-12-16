@@ -1,9 +1,12 @@
 <?php
 /**
- * Handles the loans table: reading the loans of a member.
+ * Handles the loans table: reading the loans of a member and registering a loan.
  */
 class Loan
 {
+    /** Number of days a book can be kept */
+    const LOAN_DAYS = 14;
+
     /** @var mysqli The database connection */
     private $conn;
 
@@ -76,5 +79,60 @@ class Loan
         mysqli_stmt_close($stmt);
 
         return $list;
+    }
+
+    /**
+     * Turns an active reservation into a loan.
+     * Three changes happen in one transaction, so either all are saved or none is:
+     * the loan is created (today, return date 14 days later), the reservation becomes
+     * completed and the book becomes borrowed.
+     *
+     * @param int $reservationId The reservation to turn into a loan
+     * @return string Empty if the loan was registered, otherwise an error message
+     */
+    public function createFromReservation($reservationId)
+    {
+        mysqli_begin_transaction($this->conn);
+
+        try {
+            $stmt = mysqli_prepare($this->conn, "SELECT user_id, book_id FROM reservations WHERE reservation_id = ? AND status = 'active' FOR UPDATE");
+            mysqli_stmt_bind_param($stmt, "i", $reservationId);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_bind_result($stmt, $userId, $bookId);
+            $found = mysqli_stmt_fetch($stmt);
+            mysqli_stmt_close($stmt);
+
+            if (!$found) {
+                mysqli_rollback($this->conn);
+                return "This reservation is no longer active.";
+            }
+
+            $days = self::LOAN_DAYS;
+            $stmt = mysqli_prepare($this->conn, "INSERT INTO loans (user_id, book_id, loan_date, due_date, status) VALUES (?, ?, CURDATE(), DATE_ADD(CURDATE(), INTERVAL ? DAY), 'active')");
+            mysqli_stmt_bind_param($stmt, "iii", $userId, $bookId, $days);
+            $first = mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+
+            $stmt = mysqli_prepare($this->conn, "UPDATE reservations SET status = 'completed' WHERE reservation_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $reservationId);
+            $second = mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+
+            $stmt = mysqli_prepare($this->conn, "UPDATE books SET status = 'borrowed' WHERE book_id = ?");
+            mysqli_stmt_bind_param($stmt, "i", $bookId);
+            $third = mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
+
+            if (!$first || !$second || !$third) {
+                mysqli_rollback($this->conn);
+                return "The loan could not be registered. Please try again.";
+            }
+
+            mysqli_commit($this->conn);
+            return "";
+        } catch (Throwable $e) {
+            mysqli_rollback($this->conn);
+            return "The loan could not be registered. Please try again.";
+        }
     }
 }
