@@ -379,3 +379,9 @@ body:has(.app-nav) {
     color: #f0b8a8;
     border-color: #f0b8a8;
 }
+
+.status-overdue {
+    color: #f0b8a8;
+    border-color: #f0b8a8;
+    background-color: transparent;
+}
