@@ -1,11 +1,17 @@
-CN5006 Part A: notes for the examiner
+CN5006 Part B: notes for the examiner
 
 1. Copy the prototype folder into the web server folder, for example C:\xampp\htdocs
 2. Start Apache and MySQL.
 3. In phpMyAdmin, with no database selected, open Import, choose
-   prototype/database/library_db.sql and run it. This creates the database library_db.
+   prototype/database/library_db.sql and run it. This creates the database library_db
+   with 15 sample books and two demo accounts.
 4. The database settings are in prototype/includes/db.php
    (host localhost, user root, empty password, database library_db).
 5. Open http://localhost/prototype/index.php
-6. Registration codes: members MEMB2026, librarians LIBR2026.
-7. Repository: https://github.com/mariatarra/cn5006-library-app
+6. Demo accounts (password 123456 for both):
+   - Member:    member1@example.com
+   - Librarian: librarian1@example.com
+7. To register a new user, the registration codes are: members MEMB2026, librarians LIBR2026.
+8. The member and the librarian have different dashboards. The mobile layout (bottom menu)
+   is shown on narrow screens; the desktop layout (top menu) from 768px width.
+9. Repository: https://github.com/mariatarra/cn5006-library-app

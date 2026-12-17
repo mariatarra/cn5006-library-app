@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Εξυπηρετητής: 127.0.0.1
--- Χρόνος δημιουργίας: 05 Δεκ 2026 στις 19:35:40
+-- Χρόνος δημιουργίας: 17 Δεκ 2026 στις 21:11:43
 -- Έκδοση διακομιστή: 10.4.32-MariaDB
 -- Έκδοση PHP: 8.0.30
 
@@ -35,6 +35,27 @@ CREATE TABLE `books` (
   `author` varchar(100) NOT NULL,
   `status` enum('available','reserved','borrowed') NOT NULL DEFAULT 'available'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Άδειασμα δεδομένων του πίνακα `books`
+--
+
+INSERT INTO `books` (`book_id`, `title`, `author`, `status`) VALUES
+(1, 'Pride and Prejudice', 'Jane Austen', 'available'),
+(2, '1984', 'George Orwell', 'available'),
+(3, 'The Great Gatsby', 'F. Scott Fitzgerald', 'available'),
+(4, 'To Kill a Mockingbird', 'Harper Lee', 'available'),
+(5, 'Crime and Punishment', 'Fyodor Dostoevsky', 'available'),
+(6, 'The Odyssey', 'Homer', 'available'),
+(7, 'Les Miserables', 'Victor Hugo', 'available'),
+(8, 'Frankenstein', 'Mary Shelley', 'available'),
+(9, 'The Hobbit', 'J.R.R. Tolkien', 'available'),
+(10, 'Moby Dick', 'Herman Melville', 'available'),
+(11, 'A Brief History of Time', 'Stephen Hawking', 'available'),
+(12, 'Jane Eyre', 'Charlotte Bronte', 'available'),
+(13, 'Wuthering Heights', 'Emily Bronte', 'available'),
+(14, 'Dracula', 'Bram Stoker', 'available'),
+(15, 'The Catcher in the Rye', 'J.D. Salinger', 'available');
 
 -- --------------------------------------------------------
 
@@ -100,6 +121,14 @@ CREATE TABLE `users` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Άδειασμα δεδομένων του πίνακα `users`
+--
+
+INSERT INTO `users` (`user_id`, `username`, `email`, `password`, `role_id`) VALUES
+(1, 'member1', 'member1@example.com', '$2y$10$QdWMIAy1VeRvv//.orAUXO1Gq25HSU1eq17cQCLG76ibNrMKdymcG', 1),
+(2, 'librarian1', 'librarian1@example.com', '$2y$10$.vN0emrkU2RPAQj.rPa4vOu84BbpFba004bJgJHqy2ykS4oP5vWyS', 2);
+
+--
 -- Ευρετήρια για άχρηστους πίνακες
 --
 
@@ -149,19 +178,19 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT για πίνακα `books`
 --
 ALTER TABLE `books`
-  MODIFY `book_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `book_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT για πίνακα `loans`
 --
 ALTER TABLE `loans`
-  MODIFY `loan_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `loan_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT για πίνακα `reservations`
 --
 ALTER TABLE `reservations`
-  MODIFY `reservation_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `reservation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT για πίνακα `roles`
@@ -173,7 +202,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT για πίνακα `users`
 --
 ALTER TABLE `users`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- Περιορισμοί για άχρηστους πίνακες
