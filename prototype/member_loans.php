@@ -48,30 +48,20 @@ renderMenu();
 <?php if (empty($history)): ?>
     <p>Your returned books will appear here.</p>
 <?php else: ?>
-    <div class="table-responsive">
-        <table class="table align-middle">
-            <thead>
-                <tr>
-                    <th>Book</th>
-                    <th>Borrowed</th>
-                    <th>Due</th>
-                    <th>Returned</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($history as $loan): ?>
-                    <tr>
-                        <td>
-                            <?php echo htmlspecialchars($loan['title']); ?><br>
-                            <small><?php echo htmlspecialchars($loan['author']); ?></small>
-                        </td>
-                        <td><?php echo showDate($loan['loan_date']); ?></td>
-                        <td><?php echo showDate($loan['due_date']); ?></td>
-                        <td><?php echo showDate($loan['returned_date']); ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
+    <div class="row g-3">
+        <?php foreach ($history as $loan): ?>
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="h5 card-title"><?php echo htmlspecialchars($loan['title']); ?></h3>
+                        <p class="card-text mb-1"><?php echo htmlspecialchars($loan['author']); ?></p>
+                        <p class="card-text mb-1">Borrowed on <?php echo showDate($loan['loan_date']); ?></p>
+                        <p class="card-text mb-1">Was due <?php echo showDate($loan['due_date']); ?></p>
+                        <p class="card-text mb-0">Returned on <?php echo showDate($loan['returned_date']); ?></p>
+                    </div>
+                </div>
+            </div>
+        <?php endforeach; ?>
     </div>
 <?php endif; ?>
 <?php require "includes/footer.php"; ?>

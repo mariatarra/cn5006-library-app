@@ -405,3 +405,14 @@ body:has(.app-nav) {
 #bookFormError[hidden] {
     display: none;
 }
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--fossil-tan);
+    --bs-btn-border-color: var(--missing-link);
+    --bs-btn-hover-color: var(--shikon);
+    --bs-btn-hover-bg: var(--fossil-tan);
+    --bs-btn-hover-border-color: var(--fossil-tan);
+    --bs-btn-active-color: var(--shikon);
+    --bs-btn-active-bg: var(--fossil-tan);
+    --bs-btn-active-border-color: var(--fossil-tan);
+}
